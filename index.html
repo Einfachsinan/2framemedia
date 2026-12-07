@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Frame Media – Portfolio</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://einfachsinan.github.io/2framemedia/">
+<meta property="og:title" content="Two Frame Media – Portfolio">
+<meta property="og:description" content="Social-Media-Videos für Clubs, DJs, Künstler und Unternehmen: Event-Promos, Reels, DJ-Sets mit mehreren Kameras, Musikvideos und Werbevideos.">
+<meta property="og:image" content="https://einfachsinan.github.io/2framemedia/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://einfachsinan.github.io/2framemedia/">
+<link rel="icon" type="image/png" href="logo-hoch-weiss.png">
+<meta name="description" content="Two Frame Media dreht und schneidet Social-Media-Videos für Clubs, DJs, Künstler und Unternehmen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: Monitor-Wand. Jedes Projekt läuft in seinem echten Format (9:16 oder 16:9),
+   Timecode und REC-Punkt aus dem Schnittprogramm sind das Leitmotiv. Bewusst nur dunkel. */
+:root {
+  --bg: #0d0b0b;
+  --panel: #171313;
+  --line: #2e2727;
+  --fg: #f4f0ee;
+  --mute: #a89e9b;
+  --red: #e0353b;
+  --red-fill: #b22227;
+  --scrim: rgba(8, 6, 6, .92);
+  --shade: rgba(8, 6, 6, .86);
+  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --s-1: .8125rem;
+  --s0: 1rem;
+  --s1: clamp(1.06rem, 2.4vw, 1.25rem);
+  --s2: clamp(1.5rem, 3.2vw, 2.25rem);
+  --s3: clamp(2rem, 6vw, 4rem);
+  --s4: clamp(2.1rem, 9.2vw, 6.4rem);
+  --radius: 6px;
+  color-scheme: dark;
+}
+html { background: var(--bg); scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: var(--s0); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { max-width: 100%; display: block; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.display { font-family: var(--display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; line-height: .95; letter-spacing: -.005em; text-wrap: balance; margin: 0; }
+.mono { font-family: var(--mono); font-size: var(--s-1); letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.mute { color: var(--mute); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+[hidden] { display: none !important; }
+
+/* Kopf */
+.top { padding-block: 22px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.top img { height: 38px; width: auto; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--mute); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.top nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { padding-block: clamp(28px, 6vw, 72px) 40px; }
+.hero .wrap { display: grid; gap: 28px; }
+.slate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; color: var(--mute); }
+.rec { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); }
+.rec::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1.6s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+#tc { color: var(--fg); }
+.hero h1 { font-size: var(--s4); }
+.hero h1 em { font-style: normal; color: var(--red); }
+.lede { max-width: 62ch; font-size: var(--s1); line-height: 1.5; margin: 0; color: #d9d2cf; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 600 .95rem/1 var(--body); text-decoration: none; cursor: pointer; transition: border-color .2s, background .2s; }
+.btn:hover { border-color: var(--fg); }
+.btn.red { background: var(--red-fill); border-color: var(--red-fill); }
+.btn.red:hover { background: var(--red); border-color: var(--red); }
+
+.wall-scroll { overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+.wall-scroll::-webkit-scrollbar { display: none; }
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding-bottom: 28px; }
+.mon { position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--panel); border: 1px solid var(--line); cursor: pointer; padding: 0; color: inherit; }
+.wall .mon:nth-child(even) { transform: translateY(28px); }
+.mon video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mon .tag { position: absolute; left: 8px; top: 8px; right: 8px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 3px #000; color: var(--fg); }
+.osd { display: flex; flex-wrap: wrap; gap: 6px 22px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute); }
+.osd span::before { content: "▪ "; color: var(--red); }
+
+/* Abschnitte */
+section { padding-block: clamp(56px, 9vw, 110px) 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 28px; }
+.head h2 { font-size: var(--s3); }
+.head p { margin: 0; max-width: 46ch; color: var(--mute); }
+
+/* Filter */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--mute); border-radius: 999px; padding: 8px 14px; font: 500 .8rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.chip:hover { color: var(--fg); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip b { font-weight: 600; opacity: .55; margin-left: 4px; }
+
+.rowlabel { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; color: var(--mute); }
+.rowlabel::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.grid { display: grid; gap: 14px; margin-bottom: 40px; }
+.grid.v { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.h { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 520px) { .grid.v { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 560px) { .grid.h { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .grid.v { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .grid.h { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid.v { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.card { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--panel); color: var(--fg); cursor: pointer; text-align: left; font: inherit; }
+.card.v { aspect-ratio: 9 / 16; }
+.card.h { aspect-ratio: 16 / 9; }
+.card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover video, .card:focus-visible video { transform: scale(1.04); }
+.card .info { position: absolute; inset: auto 0 0 0; padding: 40px 12px 12px; background: linear-gradient(to top, var(--shade), transparent); display: grid; gap: 4px; }
+.card .kunde { font-family: var(--mono); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); text-shadow: 0 1px 2px #000; }
+.card .titel { font-family: var(--display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; font-size: .95rem; line-height: 1.05; }
+.card.h .titel { font-size: 1.15rem; }
+.card .spec { font-family: var(--mono); font-size: .625rem; letter-spacing: .06em; color: var(--mute); }
+.card .play { position: absolute; top: 10px; right: 10px; font-family: var(--mono); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: var(--shade); opacity: 0; transform: translateY(-4px); transition: .25s; }
+.card:hover .play, .card:focus-visible .play { opacity: 1; transform: none; }
+.card .fmt { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: .625rem; padding: 4px 7px; border-radius: 3px; background: var(--shade); color: var(--fg); }
+
+/* Case */
+.case { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .case { grid-template-columns: 1.35fr 1fr; gap: 44px; } }
+.case-media { display: grid; gap: 14px; }
+.case h3 { font-size: var(--s2); margin-bottom: 6px; }
+.log { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.log .mono { color: var(--red); padding-top: 2px; }
+
+/* Leistungen */
+.svc { display: grid; gap: 0 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 620px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .svc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.svc article { border-top: 1px solid var(--line); padding: 22px 0 30px; display: grid; gap: 10px; align-content: start; }
+.svc h3 { font-size: 1.2rem; }
+.svc p { margin: 0; color: #d9d2cf; max-width: 42ch; }
+.svc .mono { color: var(--mute); font-size: .6875rem; }
+
+/* Ablauf */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); counter-reset: s; }
+@media (min-width: 700px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.steps li { counter-increment: s; background: var(--panel); border-radius: var(--radius); padding: 20px 18px 22px; display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: .75rem; color: var(--red); letter-spacing: .1em; }
+.steps h3 { font-size: 1rem; }
+.steps p { margin: 0; color: var(--mute); font-size: .95rem; }
+
+/* Kontakt */
+.contact { padding-block: clamp(64px, 10vw, 120px); }
+.contact h2 { font-size: var(--s4); }
+.contact .lede { margin-top: 18px; }
+.handles { display: grid; gap: 10px; margin-top: 30px; max-width: 640px; }
+.handle { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.handle .mono { color: var(--mute); }
+.handle a { font-weight: 600; font-size: 1.1rem; text-decoration: none; overflow-wrap: anywhere; }
+.handle a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+.copy { border: 1px solid var(--line); background: transparent; color: var(--mute); border-radius: 999px; padding: 7px 12px; font: 500 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+.copy:hover { color: var(--fg); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; color: var(--mute); font-size: .85rem; }
+footer img { height: 54px; width: auto; }
+
+/* Player */
+dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-width: none; max-height: none; width: 100%; height: 100%; }
+dialog::backdrop { background: var(--scrim); }
+.pl { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+.pl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pl-stage { min-height: 0; display: grid; place-items: center; }
+.pl-stage video { max-width: 100%; max-height: 56dvh; border-radius: var(--radius); background: #000; }
+@media (min-width: 980px) { .pl-stage video { max-height: calc(100dvh - 120px); } }
+.pl-info { display: grid; gap: 6px; max-width: 900px; width: 100%; margin-inline: auto; overflow-y: auto; max-height: 30vh; }
+.pl-info .kunde { color: var(--red); }
+.pl-info h3 { font-size: var(--s2); }
+.pl-info p { margin: 0; color: #d9d2cf; max-width: 70ch; }
+.pl-info ul { margin: 4px 0 0; padding-left: 18px; color: var(--mute); }
+@media (min-width: 980px) {
+  .pl { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr); }
+  .pl-bar { grid-column: 1 / -1; }
+  .pl-info { max-height: none; align-self: center; }
+}
+.icon-btn { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; min-width: 42px; height: 42px; padding: 0 14px; font: 600 .8rem/1 var(--mono); cursor: pointer; }
+.icon-btn:hover { border-color: var(--fg); }
+.pl-nav { display: flex; gap: 8px; }
+
+@media (max-width: 719px) {
+  .wall { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 40vw; padding-bottom: 32px; }
+  .top nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rec::before { animation: none; }
+  .card video, .card .play { transition: none; }
+  .wall .mon:nth-child(even) { transform: none; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#start" aria-label="Two Frame Media, nach oben"><img src="logo-quer-weiss.png" alt="Two Frame Media" width="900" height="266"></a>
+    <nav aria-label="Seitenbereiche">
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#so-arbeiten-wir">So arbeiten wir</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+  <div class="hero">
+    <div class="wrap">
+      <div class="slate mono"><span class="rec">REC</span><span id="tc">01:00:00:00</span><span>Social-Media-Videos</span></div>
+      <h1 class="display">Jeder Frame <em>zählt.</em></h1>
+      <p class="lede">Two Frame Media dreht und schneidet Videos für Clubs, DJs, Künstler und Unternehmen. Von der Event-Promo im Hochformat bis zum zweistündigen DJ-Set mit mehreren Kameras. Geschnitten auf den Beat und fertig für Instagram, TikTok und YouTube.</p>
+      <div class="ctas">
+        <a class="btn red" href="#arbeiten">Arbeiten ansehen</a>
+        <a class="btn" href="#kontakt">Anfrage stellen</a>
+      </div>
+      <div class="wall-scroll"><div class="wall" id="wall"></div></div>
+      <div class="osd mono"><span>4K UHD</span><span>24 bis 50 fps</span><span>9:16 und 16:9</span><span>Multicam</span><span>Drohne</span><span>Untertitel</span><span>Motion Design</span></div>
+    </div>
+  </div>
+
+  <section id="arbeiten">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display">Arbeiten</h2>
+        <p>Ein paar Sekunden aus jedem Projekt. Tippe auf eine Kachel, um das Video mit Ton zu sehen.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Nach Bereich filtern"></div>
+      <div id="block-v">
+        <p class="rowlabel mono">Hochformat 9:16 · Reels, Promos, Trailer</p>
+        <div class="grid v" id="grid-v"></div>
+      </div>
+      <div id="block-h">
+        <p class="rowlabel mono">Querformat 16:9 · Sets, Musikvideos, Imagefilme</p>
+        <div class="grid h" id="grid-h"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="so-arbeiten-wir">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display">So arbeiten wir</h2>
+        <p>Am Beispiel eines kompletten DJ-Sets: ein Abend, mehrere Kameras, ein Schnitt.</p>
+      </div>
+      <div class="case">
+        <div class="case-media" id="case-media"></div>
+        <div>
+          <p class="mono mute" id="case-kunde"></p>
+          <h3 class="display" id="case-titel"></h3>
+          <ul class="log">
+            <li><span class="mono">Sync</span><span>Alle Kameras über Ton und Kamera-Uhr synchronisiert. Jeder Wechsel zeigt denselben Moment.</span></li>
+            <li><span class="mono">Beat</span><span>Kamerawechsel auf den Downbeat. Im Build-up schneller, nach dem Drop wieder ruhiger.</span></li>
+            <li><span class="mono">Cam</span><span>Eine freie Kamera im Publikum mit 151 Einschnitten, jeder 7 bis 11 Sekunden lang.</span></li>
+            <li><span class="mono">Drohne</span><span>Flüge über dem Club, gesetzt an die Songübergänge.</span></li>
+            <li><span class="mono">Ton</span><span>Sound direkt vom Mischpult, nie vom Kamera-Mikro.</span></li>
+            <li><span class="mono">Reels</span><span>Aus den stärksten Drops entstehen danach Clips für Instagram und TikTok.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display">Leistungen</h2>
+        <p>Dreh, Schnitt und Grafik aus einer Hand. Du bekommst jedes Video in den Formaten, die deine Plattformen brauchen.</p>
+      </div>
+      <div class="svc">
+        <article><h3 class="display">DJ-Sets &amp; Multicam</h3><p>Lange Sets mit mehreren Kameras, synchron und auf den Beat geschnitten. Auf Wunsch mit Werbe-Einblendungen für Partner.</p><span class="mono">16:9 · bis 4K · YouTube</span></article>
+        <article><h3 class="display">Event-Promos &amp; Reels</h3><p>Kurze Clips mit Hook in den ersten Sekunden, Untertiteln und Datum am Ende. Für jede Party ein neues Video.</p><span class="mono">9:16 · Instagram · TikTok</span></article>
+        <article><h3 class="display">Aftermovies &amp; Trailer</h3><p>Die besten Momente eines Abends, auf die Musik geschnitten. Mit Titel und Logo.</p><span class="mono">9:16 · 16:9</span></article>
+        <article><h3 class="display">Musikvideos</h3><p>Dreh und Schnitt für Künstler, vom Performance-Clip bis zum fertigen Video für YouTube.</p><span class="mono">16:9 · bis 4K</span></article>
+        <article><h3 class="display">Werbevideos</h3><p>Für Unternehmen: Story, Sprecher oder Musik, Einblendungen, Logo und ein klarer Aufruf zum Handeln.</p><span class="mono">9:16 · 16:9 · 1:1</span></article>
+        <article><h3 class="display">Motion &amp; Untertitel</h3><p>Logo-Animationen, Bauchbinden, animierte Texte und Untertitel im Social-Stil.</p><span class="mono">Für alle Formate</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display">Ablauf</h2>
+        <p>Vom ersten Gespräch bis zur fertigen Datei.</p>
+      </div>
+      <ol class="steps">
+        <li><h3 class="display">Gespräch</h3><p>Ziel, Plattform, Termin und Stil festlegen.</p></li>
+        <li><h3 class="display">Dreh</h3><p>Vor Ort mit mehreren Kameras und, wenn es passt, mit Drohne.</p></li>
+        <li><h3 class="display">Schnitt</h3><p>Auf den Beat, mit Farblook, Texten und Untertiteln.</p></li>
+        <li><h3 class="display">Feedback</h3><p>Du siehst eine Vorschau, wir setzen deine Wünsche um.</p></li>
+        <li><h3 class="display">Lieferung</h3><p>Fertige Dateien für jede Plattform, im Hoch- und Querformat.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <div class="wrap">
+      <h2 class="display">Dein nächstes <em style="font-style:normal;color:var(--red)">Video?</em></h2>
+      <p class="lede">Schreib uns, was du vorhast. Wir melden uns mit Ideen und einem Angebot.</p>
+      <div class="handles" id="handles"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-hoch-weiss.png" alt="Two Frame Media" width="500" height="498">
+    <span>Alle gezeigten Videos sind eigene Produktionen von Two Frame Media.</span>
+    <span class="mono">© <span id="jahr">2026</span> Two Frame Media</span>
+  </div>
+</footer>
+
+<dialog id="player" aria-label="Video ansehen">
+  <div class="pl">
+    <div class="pl-bar">
+      <div class="pl-nav">
+        <button class="icon-btn" id="prev" type="button" aria-label="Vorheriges Projekt">←</button>
+        <button class="icon-btn" id="next" type="button" aria-label="Nächstes Projekt">→</button>
+      </div>
+      <button class="icon-btn" id="close" type="button">Schließen ✕</button>
+    </div>
+    <div class="pl-stage"><video id="pv" controls playsinline preload="none"></video></div>
+    <div class="pl-info">
+      <span class="mono kunde" id="pk"></span>
+      <h3 class="display" id="pt"></h3>
+      <span class="mono mute" id="ps"></span>
+      <p id="px"></p>
+      <ul id="pw"></ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const D = {"seite": {"url": "https://einfachsinan.github.io/2framemedia/", "kontakt": [{"art": "Instagram", "wert": "@2framemedia", "link": "https://www.instagram.com/2framemedia/"}, {"art": "TikTok", "wert": "@2framemedia", "link": "https://www.tiktok.com/@2framemedia"}]}, "projekte": [{"id": "naava-reezy", "titel": "15 Jahre Naava x Reezy", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Promo zum 15-jährigen Jubiläum des Naava Clubs mit Reezy live on stage. Zwei Hosts führen durch den Club, am Ende knallt das Datum als animierte Typo-Wand.", "wie": ["Dreh im Club mit zwei Hosts", "Untertitel Wort für Wort im Social-Stil", "Animierte Datums-Wand in den Flyer-Farben Grün, Schwarz und Weiß"], "hero": true, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "24 fps", "dauer": "0:43", "ausschnitt": false, "ansehenDauer": 43.3, "loop": "media/naava-reezy-loop.mp4", "poster": "media/naava-reezy.jpg", "video": "media/naava-reezy.mp4"}, {"id": "airsan-reel", "titel": "Summer Garden Reel", "kunde": "DJ Airsan", "kategorie": "artist", "jahr": "2026", "art": "Reel", "text": "Reel aus Airsans Set im Club Summer Garden in der Türkei. DJ am Pult, Crowd und Totale im Wechsel.", "wie": ["Aus dem Multicam-Dreh des Sets", "Kamerawechsel auf den Beat", "Hochformat in 4K"], "hero": true, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:37", "ausschnitt": false, "ansehenDauer": 37.2, "loop": "media/airsan-reel-loop.mp4", "poster": "media/airsan-reel.jpg", "video": "media/airsan-reel.mp4"}, {"id": "naava-halloween", "titel": "We Albanians x Halloween", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Halloween-Promo mit Host im Teufelskostüm, Szenen aus dem Club und dem Line-up als Flyer zum Schluss.", "wie": ["Hook in den ersten Sekunden", "Club-Szenen: Wunderkerzen, Crowd, Licht", "Flyer-Animation mit Line-up am Ende"], "hero": true, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:50", "ausschnitt": false, "ansehenDauer": 50.5, "loop": "media/naava-halloween-loop.mp4", "poster": "media/naava-halloween.jpg", "video": "media/naava-halloween.mp4"}, {"id": "airsan-trailer", "titel": "Birthday Bash Trailer", "kunde": "DJ Airsan", "kategorie": "artist", "jahr": "2026", "art": "Trailer", "text": "Cinematic Trailer für Airsans Birthday Bash: vom Aufwachen bis zur Fahrt in den Club, am Ende das Datum als Countdown.", "wie": ["Gedreht wie ein Kurzfilm statt mit Party-Clips", "Warmes Licht und Low-Key-Look", "Datums-Reveal als Cliffhanger für die Ankündigung"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "24 fps", "dauer": "0:50", "ausschnitt": false, "ansehenDauer": 50.3, "loop": "media/airsan-trailer-loop.mp4", "poster": "media/airsan-trailer.jpg", "video": "media/airsan-trailer.mp4"}, {"id": "dp-paintball", "titel": "Paintball", "kunde": "DoosePark", "kategorie": "werbung", "jahr": "2025", "art": "Werbe-Reel", "text": "Werbe-Reel für die Paintball-Halle im DoosePark: Ankunft, Ausrüstung, Action hinter den Bunkern und eine Szene im Nachtsicht-Look.", "wie": ["4K mit 50 fps", "Nachtsicht-Look als Überraschungsmoment", "Logo-Animation am Ende"], "hero": true, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "50 fps", "dauer": "0:31", "ausschnitt": false, "ansehenDauer": 31.7, "loop": "media/dp-paintball-loop.mp4", "poster": "media/dp-paintball.jpg", "video": "media/dp-paintball.mp4"}, {"id": "mz-schulung", "titel": "Schulung Frankfurt", "kunde": "MZ Cosmetics", "kategorie": "werbung", "jahr": "2026", "art": "Event-Video", "text": "Recap einer Wimpern-Schulung von MZ Cosmetics in Frankfurt: Anreise, Hotel, Teilnehmerinnen bei der Arbeit, Produkte und am Ende der Aufruf, sich für die nächste Schulung anzumelden.", "wie": ["Erzählt wie ein kleiner Reisefilm", "Details: Werkzeug, Produkte, Arbeitsplätze", "Aufruf am Ende: Werde zertifizierte Lash-Stylistin"], "hero": true, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:40", "ausschnitt": false, "ansehenDauer": 40.3, "loop": "media/mz-schulung-loop.mp4", "poster": "media/mz-schulung.jpg", "video": "media/mz-schulung.mp4"}, {"id": "naava-afro", "titel": "Afro Motion", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Zwei Hosts nennen drei Gründe, warum man Samstag ins Naava muss. Danach Crowd-Szenen und der animierte Flyer.", "wie": ["Format mit wiederkehrendem Host-Duo", "Untertitel im Social-Stil", "Übergang in den Flyer per Farbblende"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:36", "ausschnitt": false, "ansehenDauer": 37.0, "loop": "media/naava-afro-loop.mp4", "poster": "media/naava-afro.jpg", "video": "media/naava-afro.mp4"}, {"id": "naava-booty", "titel": "Booty Bounce", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Promo mit zwei Hosts vor bunten Lichtstreifen, Szenen von der Tanzfläche und animiertem Flyer.", "wie": ["Licht-Setup mit farbigen Streifen im Hintergrund", "Szenen von Tanzfläche und Wunderkerzen", "Flyer-Animation zum Schluss"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:32", "ausschnitt": false, "ansehenDauer": 32.4, "loop": "media/naava-booty-loop.mp4", "poster": "media/naava-booty.jpg", "video": "media/naava-booty.mp4"}, {"id": "mz-promo", "titel": "Schulungs-Werbung", "kunde": "MZ Cosmetics", "kategorie": "werbung", "jahr": "2026", "art": "Social Ad", "text": "Werbeclip für die Wimpern-Schulungen von MZ Cosmetics. Direkte Ansprache in die Kamera, dazwischen Szenen aus einer echten Schulung.", "wie": ["Untertitel mit farbig markierten Schlüsselwörtern", "Szenen aus der Schulung als Beweis", "Drei Varianten zum Testen als Ads"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "24 fps", "dauer": "0:25", "ausschnitt": false, "ansehenDauer": 25.9, "loop": "media/mz-promo-loop.mp4", "poster": "media/mz-promo.jpg", "video": "media/mz-promo.mp4"}, {"id": "airsan-reel-2", "titel": "Summer Garden Reel 2", "kunde": "DJ Airsan", "kategorie": "artist", "jahr": "2026", "art": "Reel", "text": "Zweites Reel aus dem Set im Club Summer Garden. Mehr Crowd, mehr Energie.", "wie": ["Mehrere Kameras: Pult, Publikum, Totale", "Kamerawechsel auf den Beat", "Ton direkt vom Mischpult"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:44", "ausschnitt": false, "ansehenDauer": 45.0, "loop": "media/airsan-reel-2-loop.mp4", "poster": "media/airsan-reel-2.jpg", "video": "media/airsan-reel-2.mp4"}, {"id": "naava-saturdays", "titel": "Naava Saturdays", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Host-Promo an der Bar und auf der Tanzfläche. Am Ende öffnet sich der Flyer im Kreis-Design.", "wie": ["Mehrere Drehorte im Club", "Untertitel im Social-Stil", "Flyer-Reveal als Animation"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "24 fps", "dauer": "0:37", "ausschnitt": false, "ansehenDauer": 37.9, "loop": "media/naava-saturdays-loop.mp4", "poster": "media/naava-saturdays.jpg", "video": "media/naava-saturdays.mp4"}, {"id": "dp-halloween", "titel": "Halloween Glow Paintball", "kunde": "DoosePark", "kategorie": "werbung", "jahr": "2025", "art": "Aftermovie", "text": "Aftermovie vom Halloween-Event im DoosePark: Schwarzlicht, Neon-Deko, Grusel-Kostüme und Glow-Paintball.", "wie": ["Dreh im Schwarzlicht", "Co-Branding DoosePark x Two Frame Media im Intro", "Buchungs-Hinweis am Ende"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "50 fps", "dauer": "0:21", "ausschnitt": false, "ansehenDauer": 21.9, "loop": "media/dp-halloween-loop.mp4", "poster": "media/dp-halloween.jpg", "video": "media/dp-halloween.mp4"}, {"id": "bler-reel", "titel": "Bler im Marta Café", "kunde": "Sound Artist", "kategorie": "artist", "jahr": "2026", "art": "Reel", "text": "Reel von DJane Bler beim Sound-Artists-Abend im Marta Café.", "wie": ["Aus dem kompletten Set geschnitten", "Nah am Pult und mitten im Publikum", "Eine von 13 Reels aus einem Abend"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "30 fps", "dauer": "0:32", "ausschnitt": false, "ansehenDauer": 32.8, "loop": "media/bler-reel-loop.mp4", "poster": "media/bler-reel.jpg", "video": "media/bler-reel.mp4"}, {"id": "mz-academy", "titel": "Academy Schulungstag", "kunde": "MZ Cosmetics", "kategorie": "werbung", "jahr": "2025", "art": "Event-Reel", "text": "Reel von einem Schulungstag der MZ Cosmetics Academy im Hotel: Begrüßung, Übungsplätze und Teilnehmerinnen bei der Arbeit.", "wie": ["4K mit 50 fps", "Details: Produkte, Deko, Arbeitsplätze", "Geliefert in mehreren Auflösungen und Bildraten"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "50 fps", "dauer": "0:18", "ausschnitt": false, "ansehenDauer": 18.4, "loop": "media/mz-academy-loop.mp4", "poster": "media/mz-academy.jpg", "video": "media/mz-academy.mp4"}, {"id": "naava-albanians", "titel": "We Albanians", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Event-Promo", "text": "Ankündigung für Enca und Gimi-O live on stage. Host im Club, Ausschnitte der Künstler, Crowd und Flyer.", "wie": ["Host-Moderation mit Untertiteln", "Künstler-Clips im Split-Screen", "Flyer mit Line-up am Ende"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "24 fps", "dauer": "0:47", "ausschnitt": false, "ansehenDauer": 47.7, "loop": "media/naava-albanians-loop.mp4", "poster": "media/naava-albanians.jpg", "video": "media/naava-albanians.mp4"}, {"id": "isi-reel", "titel": "I$I im Marta Café", "kunde": "Sound Artist", "kategorie": "artist", "jahr": "2026", "art": "Reel", "text": "Reel von DJ I$I beim Sound-Artists-Abend im Marta Café.", "wie": ["4K-Hochformat", "Pult und Gäste im Wechsel", "Teil einer Reel-Serie aus einem Set"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "30 fps", "dauer": "0:30", "ausschnitt": false, "ansehenDauer": 30.0, "loop": "media/isi-reel-loop.mp4", "poster": "media/isi-reel.jpg", "video": "media/isi-reel.mp4"}, {"id": "mz-antworten", "titel": "Nur falsche Antworten", "kunde": "MZ Cosmetics", "kategorie": "werbung", "jahr": "2025", "art": "Social-Format", "text": "Trend-Format mitten in einer Schulung: Moderation mit Handmikro, die Teilnehmerinnen antworten, im Hintergrund wird gearbeitet.", "wie": ["Trend-Format für mehr Reichweite", "Interview mitten im Geschehen", "Szenen der Arbeit an Kundinnen dazwischen"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "4K", "fps": "25 fps", "dauer": "0:42", "ausschnitt": false, "ansehenDauer": 42.2, "loop": "media/mz-antworten-loop.mp4", "poster": "media/mz-antworten.jpg", "video": "media/mz-antworten.mp4"}, {"id": "frizzo-intro", "titel": "Frizzo Live on Stage", "kunde": "Naava Club", "kategorie": "club", "jahr": "2026", "art": "Motion Design", "text": "Animiertes Intro für den Auftritt von Frizzo: Live-on-Stage-Logo, kinetische Typo und der Flyer für Tanz in den Mai.", "wie": ["Logo-Animation", "Kinetische Typografie über Club-Footage", "Original in 60 fps"], "hero": false, "case": false, "hoch": true, "format": "9:16", "aufloesung": "Full HD", "fps": "60 fps", "dauer": "0:15", "ausschnitt": false, "ansehenDauer": 15.0, "loop": "media/frizzo-intro-loop.mp4", "poster": "media/frizzo-intro.jpg", "video": "media/frizzo-intro.mp4"}, {"id": "airsan-summer-garden", "titel": "Airsan x Summer Garden", "kunde": "DJ Airsan", "kategorie": "artist", "jahr": "2026", "art": "DJ-Set Multicam", "text": "Zwei Stunden Set von DJ Airsan im Club Summer Garden in der Türkei. Feste Kameras am Pult und auf der Bühne, eine freie Kamera im Publikum und Drohnenflüge, synchron auf den Beat geschnitten.", "wie": ["Kameras über Ton und Kamera-Uhr synchronisiert", "151 Einschnitte der freien Kamera", "Ton direkt vom Mischpult", "Aus dem Set entstanden mehrere Reels"], "hero": false, "case": true, "hoch": false, "format": "16:9", "aufloesung": "4K", "fps": "24 fps", "dauer": "2:03 h", "ausschnitt": true, "ansehenDauer": 39.0, "loop": "media/airsan-summer-garden-loop.mp4", "poster": "media/airsan-summer-garden.jpg", "video": "media/airsan-summer-garden.mp4"}, {"id": "sound-artist", "titel": "Sound Artist", "kunde": "Marta Café · Bler & I$I", "kategorie": "artist", "jahr": "2026", "art": "DJ-Sets", "text": "Der erste Sound-Artist-Abend im Marta Café: zwei komplette Sets, DJane Bler und DJ I$I, mit zwei Kameras gefilmt und als lange Videos für YouTube geschnitten. Der Clip wechselt zwischen beiden Sets.", "wie": ["Zwei Perspektiven: Totale und Handkamera mitten in der Crowd", "Eigenes Sound-Artist-Intro und animierte Instagram-Tags der DJs", "Dazu eine Reel-Serie aus beiden Sets"], "hero": false, "case": false, "hoch": false, "format": "16:9", "aufloesung": "4K", "fps": "30 fps", "dauer": "2 Sets", "ausschnitt": true, "ansehenDauer": 36.0, "loop": "media/sound-artist-loop.mp4", "poster": "media/sound-artist.jpg", "video": "media/sound-artist.mp4"}, {"id": "bakic-musikvideos", "titel": "Vier Musikvideos", "kunde": "Albert Bakic & Ork Veseli Ritam", "kategorie": "musik", "jahr": "2026", "art": "Musikvideos", "text": "Vier Musikvideos für Albert Bakic und die Band Ork Veseli Ritam: Dajake, Ajde Ava, Kurshumi und Hem te troshinav. Alle im weißen Studio, mit der ganzen Band und vielen Close-ups auf die Instrumente. Der Clip zeigt aus jedem Song einen Ausschnitt.", "wie": ["Ein Studio-Look für eine ganze Video-Serie", "Wechsel aus Totale und Close-ups im Takt", "Full HD mit 50 fps"], "hero": false, "case": false, "hoch": false, "format": "16:9", "aufloesung": "Full HD", "fps": "50 fps", "dauer": "4 Songs", "ausschnitt": true, "ansehenDauer": 36.0, "loop": "media/bakic-musikvideos-loop.mp4", "poster": "media/bakic-musikvideos.jpg", "video": "media/bakic-musikvideos.mp4"}, {"id": "enzo-tony-montana", "titel": "Tony Montana Flow", "kunde": "Enzo", "kategorie": "musik", "jahr": "2026", "art": "Musikvideo", "text": "Rap-Video an vielen Orten: Parkhaus, Auto, Wald und Kiosk. Viel Weitwinkel und Bewegung, gedreht in 4K.", "wie": ["Schnelle Ortswechsel im Takt", "Fisheye- und Weitwinkel-Shots", "Dazu eine Hochformat-Version für TikTok"], "hero": false, "case": false, "hoch": false, "format": "16:9", "aufloesung": "4K", "fps": "24 fps", "dauer": "2:05", "ausschnitt": true, "ansehenDauer": 42.0, "loop": "media/enzo-tony-montana-loop.mp4", "poster": "media/enzo-tony-montana.jpg", "video": "media/enzo-tony-montana.mp4"}, {"id": "dp-lasertag", "titel": "Lasertag", "kunde": "DoosePark", "kategorie": "werbung", "jahr": "2025", "art": "Werbevideo", "text": "Werbevideo für die Lasertag-Arena: Neonlicht, Nebel und Spieler mit Stirnlampen. Geliefert im Quer- und Hochformat.", "wie": ["Quer- und Hochformat aus einem Dreh", "Arbeiten mit Neon und Nebel", "Aufruf am Ende: Jetzt buchen auf DoosePark.de"], "hero": false, "case": false, "hoch": false, "format": "16:9", "aufloesung": "Full HD", "fps": "50 fps", "dauer": "0:30", "ausschnitt": false, "ansehenDauer": 30.0, "loop": "media/dp-lasertag-loop.mp4", "poster": "media/dp-lasertag.jpg", "video": "media/dp-lasertag.mp4"}, {"id": "dp-interview", "titel": "Interview DoosePark", "kunde": "DoosePark", "kategorie": "werbung", "jahr": "2026", "art": "Imagefilm", "text": "Imagefilm im Interview-Stil: Zwei Personen aus dem DoosePark erzählen, dazwischen Bilder von Paintball-Halle, Lasertag, Spielautomaten und Außengelände.", "wie": ["Zwei-Personen-Interview im Neonlicht der Halle", "B-Roll von allen Angeboten des Parks", "4K, gut 5 Minuten lang"], "hero": false, "case": false, "hoch": false, "format": "16:9", "aufloesung": "4K", "fps": "24 fps", "dauer": "5:14", "ausschnitt": true, "ansehenDauer": 45.0, "loop": "media/dp-interview-loop.mp4", "poster": "media/dp-interview.jpg", "video": "media/dp-interview.mp4"}]};
+const P = D.projekte;
+const S = D.seite || {};
+const CATS = { club: "Clubs & Events", werbung: "Unternehmen", artist: "DJs", musik: "Musikvideos" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function spec(p) { return [p.format, p.aufloesung, p.fps, p.dauer].join(" · "); }
+
+function mkVideo(p) {
+  const v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+  v.poster = p.poster; v.dataset.src = p.loop;
+  v.setAttribute("aria-hidden", "true");
+  return v;
+}
+
+/* Kacheln */
+const cards = [];
+function mkCard(p, i) {
+  const b = el("button", "card " + (p.hoch ? "v" : "h"));
+  b.type = "button";
+  b.setAttribute("aria-label", `${p.titel}, ${p.kunde}. Video mit Ton ansehen`);
+  b.append(mkVideo(p), el("span", "fmt", p.format), el("span", "play", "▶ Mit Ton"));
+  const info = el("span", "info");
+  info.append(el("span", "kunde", p.kunde), el("span", "titel", p.titel), el("span", "spec", spec(p)));
+  b.append(info);
+  b.addEventListener("click", () => openPlayer(i));
+  b.dataset.cat = p.kategorie;
+  cards.push(b);
+  return b;
+}
+const gridCards = P.map((p, i) => {
+  const c = mkCard(p, i);
+  document.getElementById(p.hoch ? "grid-v" : "grid-h").append(c);
+  return c;
+});
+
+/* Hero-Monitore */
+const wall = document.getElementById("wall");
+P.map((p, i) => [p, i]).filter(([p]) => p.hero && p.hoch).slice(0, 5).forEach(([p, i], n) => {
+  const m = el("button", "mon");
+  m.type = "button";
+  m.setAttribute("aria-label", `${p.titel} ansehen`);
+  const tag = el("span", "tag");
+  tag.append(el("span", null, "Cam " + (n + 1)), el("span", null, p.kunde));
+  m.append(mkVideo(p), tag);
+  m.addEventListener("click", () => openPlayer(i));
+  wall.append(m);
+});
+
+/* Case */
+const ci = P.findIndex(p => p.case);
+if (ci >= 0) {
+  const p = P[ci];
+  const c = document.getElementById("case-media");
+  const card = mkCard(p, ci);
+  c.append(card);
+  const btn = el("button", "btn red", `▶ Highlights mit Ton ansehen (${Math.round(p.ansehenDauer)} s)`);
+  btn.type = "button";
+  btn.addEventListener("click", () => openPlayer(ci));
+  c.append(btn);
+  document.getElementById("case-kunde").textContent = `${p.kunde} · ${p.art || ""} · ${p.dauer}`;
+  document.getElementById("case-titel").textContent = p.titel;
+}
+
+/* Filter */
+const chips = document.getElementById("chips");
+const counts = {};
+P.forEach(p => counts[p.kategorie] = (counts[p.kategorie] || 0) + 1);
+function mkChip(key, label, n) {
+  const c = el("button", "chip", label);
+  c.type = "button";
+  c.append(el("b", null, n));
+  c.setAttribute("aria-pressed", key === "alle" ? "true" : "false");
+  c.addEventListener("click", () => {
+    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c ? "true" : "false"));
+    gridCards.forEach(card => { card.hidden = !(key === "alle" || card.dataset.cat === key); });
+    ["v", "h"].forEach(k => {
+      const g = document.getElementById("grid-" + k);
+      document.getElementById("block-" + k).hidden = ![...g.children].some(x => !x.hidden);
+    });
+  });
+  return c;
+}
+chips.append(mkChip("alle", "Alle", P.length));
+Object.keys(CATS).filter(k => counts[k]).forEach(k => chips.append(mkChip(k, CATS[k], counts[k])));
+
+/* Videos nur abspielen, solange sie sichtbar sind */
+const vids = [...document.querySelectorAll("video[data-src]")];
+function start(v) { if (!v.src) v.src = v.dataset.src; const r = v.play(); if (r) r.catch(() => {}); }
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start(e.target) : e.target.pause()), { threshold: .35 });
+  vids.forEach(v => io.observe(v));
+} else {
+  vids.forEach(v => {
+    const host = v.parentElement;
+    host.addEventListener("pointerenter", () => start(v));
+    host.addEventListener("focus", () => start(v));
+    host.addEventListener("pointerleave", () => v.pause());
+    host.addEventListener("blur", () => v.pause());
+  });
+}
+
+/* Player */
+const dlg = document.getElementById("player"), pv = document.getElementById("pv");
+let cur = -1;
+function openPlayer(i) {
+  cur = i;
+  const p = P[i];
+  document.getElementById("pk").textContent = `${p.kunde}${p.jahr ? " · " + p.jahr : ""}`;
+  document.getElementById("pt").textContent = p.titel;
+  document.getElementById("ps").textContent = spec(p) + (p.ausschnitt ? ` · Ausschnitt ${Math.round(p.ansehenDauer)} s` : "");
+  document.getElementById("px").textContent = p.text || "";
+  const ul = document.getElementById("pw");
+  ul.replaceChildren(...(p.wie || []).map(w => el("li", null, w)));
+  pv.poster = p.poster;
+  pv.src = p.video;
+  if (!dlg.open) dlg.showModal();
+  const r = pv.play(); if (r) r.catch(() => {});
+}
+function step(d) {
+  let order = P.map((_, i) => i).filter(i => !gridCards[i].hidden);
+  if (!order.length) order = P.map((_, i) => i);
+  const k = Math.max(0, order.indexOf(cur));
+  openPlayer(order[(k + d + order.length) % order.length]);
+}
+document.getElementById("prev").addEventListener("click", () => step(-1));
+document.getElementById("next").addEventListener("click", () => step(1));
+document.getElementById("close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); });
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.classList.contains("pl") || e.target.classList.contains("pl-stage")) dlg.close(); });
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+/* Kontakt */
+const handles = document.getElementById("handles");
+(S.kontakt || []).forEach(k => {
+  const row = el("div", "handle");
+  const a = el("a", null, k.wert);
+  if (k.link) { a.href = k.link; a.target = "_blank"; a.rel = "noopener"; }
+  const cp = el("button", "copy", "Kopieren");
+  cp.type = "button";
+  cp.addEventListener("click", () => {
+    const done = () => { cp.textContent = "Kopiert"; setTimeout(() => cp.textContent = "Kopieren", 1600); };
+    const pick = () => { const r = document.createRange(); r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = "Markiert"; };
+    try { navigator.clipboard.writeText(k.wert).then(done, pick); } catch (_) { pick(); }
+  });
+  row.append(el("span", "mono", k.art), a, cp);
+  handles.append(row);
+});
+
+/* Timecode wie in der Resolve-Timeline: startet bei 01:00:00:00, 24 fps */
+const tc = document.getElementById("tc");
+if (!reduce) {
+  const t0 = performance.now();
+  const pad = n => String(n).padStart(2, "0");
+  (function tick(now) {
+    const f = Math.floor((now - t0) / 1000 * 24);
+    const s = Math.floor(f / 24);
+    tc.textContent = `01:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 24)}`;
+    requestAnimationFrame(tick);
+  })(t0);
+}
+document.getElementById("jahr").textContent = new Date().getFullYear();
+</script>
+
+</html>
