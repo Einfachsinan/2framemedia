@@ -1,4 +1,4 @@
-# Two Frame Media – Portfolio
+# 2framemedia – Portfolio
 
 Online: https://einfachsinan.github.io/2framemedia/
 
